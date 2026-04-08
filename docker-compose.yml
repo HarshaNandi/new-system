@@ -1,0 +1,24 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: resume_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/resume_tracker
+      SECRET_KEY: your-prod-secret
+      OPENAI_MODEL: gpt-4o-mini
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+volumes:
+  pg_data:

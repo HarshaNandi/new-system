@@ -1,0 +1,15 @@
+.card {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgb(30 41 59);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.label {
+  color: rgb(148 163 184);
+  font-size: 0.9rem;
+}
+.value {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: rgb(34 211 238);
+}

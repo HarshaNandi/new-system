@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-3">ATS Analyzer: {{ resume.filename }}</h1>
+<form id="atsForm" class="space-y-4 bg-slate-900 border border-slate-800 p-5 rounded mb-6">
+  <input name="job_title" placeholder="Job title" class="w-full p-3 rounded bg-slate-800" required>
+  <textarea name="job_description" placeholder="Paste job description" class="w-full p-3 rounded bg-slate-800 h-52" required></textarea>
+  <button class="bg-cyan-500 text-slate-900 px-5 py-3 rounded font-semibold">Generate ATS Report</button>
+</form>
+<pre id="atsOutput" class="bg-slate-950 p-4 rounded mb-8"></pre>
+
+<h2 class="text-xl font-semibold mb-3">Report History</h2>
+{% for report in reports %}
+<div class="bg-slate-900 border border-slate-800 p-4 rounded mb-3">
+  <div class="flex justify-between"><strong>{{ report.job_title }}</strong><span>{{ report.ats_score }}</span></div>
+  <p class="text-slate-400 text-sm">Missing: {{ report.missing_keywords|join(', ') }}</p>
+</div>
+{% else %}<p class="text-slate-400">No reports yet.</p>{% endfor %}
+
+<script>
+document.getElementById('atsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = new FormData(e.target);
+  const res = await fetch(window.location.pathname, {method:'POST', body: form});
+  const data = await res.json();
+  document.getElementById('atsOutput').textContent = JSON.stringify(data, null, 2);
+});
+</script>
+{% endblock %}

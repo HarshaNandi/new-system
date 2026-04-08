@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Job Application Tracker</h1>
+<form id="trackForm" class="grid md:grid-cols-2 gap-3 bg-slate-900 border border-slate-800 p-4 rounded mb-6">
+  <input name="company" placeholder="Company" class="p-3 rounded bg-slate-800" required>
+  <input name="role" placeholder="Role" class="p-3 rounded bg-slate-800" required>
+  <select name="status" class="p-3 rounded bg-slate-800">
+    <option>saved</option><option>applied</option><option>interview</option><option>rejected</option><option>offer</option>
+  </select>
+  <input name="job_link" placeholder="Job link" class="p-3 rounded bg-slate-800">
+  <input name="ats_score" type="number" step="0.1" placeholder="ATS score" class="p-3 rounded bg-slate-800">
+  <textarea name="notes" placeholder="Notes" class="p-3 rounded bg-slate-800 md:col-span-2"></textarea>
+  <button class="bg-cyan-500 text-slate-900 px-5 py-3 rounded font-semibold md:col-span-2">Save Application</button>
+</form>
+
+<div id="appList" class="space-y-3">
+{% for app in applications %}
+<div class="bg-slate-900 border border-slate-800 p-4 rounded">
+  <div class="flex justify-between"><strong>{{ app.company }} - {{ app.role }}</strong><span class="uppercase text-cyan-300">{{ app.status.value }}</span></div>
+  <p class="text-sm text-slate-400">{{ app.notes or '' }}</p>
+</div>
+{% endfor %}
+</div>
+<script>
+document.getElementById('trackForm').addEventListener('submit', async (e)=>{
+ e.preventDefault();
+ const payload = Object.fromEntries(new FormData(e.target).entries());
+ payload.ats_score = payload.ats_score ? Number(payload.ats_score): null;
+ const res = await fetch('/api/tracker', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+ if(res.ok) window.location.reload();
+ else alert('Failed to save application');
+});
+</script>
+{% endblock %}

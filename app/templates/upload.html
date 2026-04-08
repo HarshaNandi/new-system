@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl bg-slate-900 border border-slate-800 rounded-xl p-6">
+  <h2 class="text-2xl font-bold mb-3">Upload Resume</h2>
+  <form id="uploadForm" class="space-y-4">
+    <input type="file" name="file" accept=".pdf,.docx" class="w-full p-3 rounded bg-slate-800" required>
+    <input type="text" name="target_role" placeholder="Target role" class="w-full p-3 rounded bg-slate-800" value="software engineer">
+    <button class="bg-cyan-500 text-slate-900 py-3 px-5 rounded font-semibold">Upload & Parse</button>
+  </form>
+  <pre id="uploadResult" class="mt-4 bg-slate-950 p-4 rounded text-sm overflow-auto"></pre>
+</div>
+<script>
+document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const form = new FormData(e.target);
+ const res = await fetch('/upload', {method:'POST', body: form});
+ const data = await res.json();
+ document.getElementById('uploadResult').textContent = JSON.stringify(data, null, 2);
+ if(res.ok){
+   window.location.href = `/ats/${data.resume_id}`;
+ }
+});
+</script>
+{% endblock %}
