@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Welcome, {{ user.full_name }}</h1>
+<div class="grid md:grid-cols-4 gap-4 mb-8">
+  <div class="card"><p class="label">Resumes</p><p class="value">{{ metrics.resume_count }}</p></div>
+  <div class="card"><p class="label">Applications</p><p class="value">{{ metrics.applications_count }}</p></div>
+  <div class="card"><p class="label">Avg ATS</p><p class="value">{{ metrics.avg_ats_score }}</p></div>
+  <div class="card"><p class="label">Response %</p><p class="value">{{ metrics.response_pct }}</p></div>
+</div>
+<h2 class="text-xl font-semibold mb-3">Recent ATS Reports</h2>
+<div class="space-y-3">
+  {% for report in reports %}
+  <div class="bg-slate-900 border border-slate-800 rounded p-4 flex justify-between">
+    <div>
+      <p class="font-semibold">{{ report.job_title }}</p>
+      <p class="text-sm text-slate-400">{{ report.created_at }}</p>
+    </div>
+    <span class="text-cyan-300 text-xl font-bold">{{ report.ats_score }}</span>
+  </div>
+  {% else %}
+  <p class="text-slate-400">No ATS report yet. Upload and analyze your resume.</p>
+  {% endfor %}
+</div>
+{% endblock %}

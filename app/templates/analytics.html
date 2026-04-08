@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Analytics Dashboard</h1>
+<div class="grid md:grid-cols-3 gap-4">
+  <div class="card"><p class="label">Applications</p><p class="value">{{ metrics.applications_count }}</p></div>
+  <div class="card"><p class="label">Response %</p><p class="value">{{ metrics.response_pct }}</p></div>
+  <div class="card"><p class="label">Interview Success %</p><p class="value">{{ metrics.interview_success_pct }}</p></div>
+  <div class="card"><p class="label">ATS Trend</p><p class="value text-sm">{{ metrics.ats_trend }}</p></div>
+  <div class="card"><p class="label">Skill Match Trend</p><p class="value text-sm">{{ metrics.skill_match_trend }}</p></div>
+  <div class="card"><p class="label">Status Distribution</p><p class="value text-sm">{{ metrics.status_distribution }}</p></div>
+</div>
+{% endblock %}
